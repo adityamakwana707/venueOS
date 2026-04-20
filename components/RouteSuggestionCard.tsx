@@ -78,7 +78,7 @@ export const RouteSuggestionCard: React.FC<RouteSuggestionCardProps> = ({
                <div className="flex-1">
                   <p className="text-[10px] font-bold text-red-500 uppercase tracking-wider mb-1">Route Safety Warnings</p>
                   <p className="text-[10px] text-red-400/70 leading-relaxed uppercase">
-                     We've bypassed {route.avoidedZones.length} high-congestion zones including 
+                      We&apos;ve bypassed {route.avoidedZones.length} high-congestion zones including 
                      <span className="text-red-400 ml-1 italic font-bold">
                         {route.avoidedZones.map(id => id.split('-')[1]).join(', ')}
                      </span>

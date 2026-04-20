@@ -4,8 +4,9 @@ import React, { useState } from 'react';
 import { useVenueStore } from '@/lib/useVenueStore';
 import { AlertPanel } from '@/components/AlertPanel';
 import { Badge } from '@/components/ui/badge';
-import { Shield, ChevronLeft, Filter, Search, Download, Trash2 } from 'lucide-react';
+import { Shield, ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function AdminAlertsPage() {
   const { alerts, acknowledgeAlert } = useVenueStore();
@@ -75,5 +76,3 @@ export default function AdminAlertsPage() {
     </div>
   );
 }
-
-import { cn } from '@/lib/utils';

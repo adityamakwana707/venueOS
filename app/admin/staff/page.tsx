@@ -4,7 +4,7 @@ import React from 'react';
 import { useVenueStore } from '@/lib/useVenueStore';
 import { StaffControlPanel } from '@/components/StaffControlPanel';
 import { Badge } from '@/components/ui/badge';
-import { Shield, ChevronLeft, Users, UserPlus, Search } from 'lucide-react';
+import { Shield, ChevronLeft, Users, UserPlus } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminStaffPage() {

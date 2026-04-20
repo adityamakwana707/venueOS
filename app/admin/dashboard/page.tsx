@@ -9,13 +9,13 @@ import { Badge } from '@/components/ui/badge';
 import { 
   Users, 
   AlertTriangle, 
-  Map as MapIcon, 
   Shield, 
   Zap, 
   Activity,
   ChevronRight
 } from 'lucide-react';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function AdminDashboard() {
   const { zones, alerts, staff, acknowledgeAlert, dispatchStaff, scenario, setScenario } = useVenueStore();
@@ -129,5 +129,3 @@ function StatTile({ icon, color, label, value, sub }: { icon: React.ReactNode, c
     </div>
   );
 }
-
-import { cn } from '@/lib/utils';

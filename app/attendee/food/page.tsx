@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import { useVenueStore } from '@/lib/useVenueStore';
 import { QueueStatusCard } from '@/components/QueueStatusCard';
-import { Input } from '@/components/ui/input'; // Need to add input component
 import { Badge } from '@/components/ui/badge';
-import { Utensils, Search, Filter, Clock, LayoutGrid, Navigation, Shield } from 'lucide-react';
+import { Utensils, Search, LayoutGrid, Navigation, Shield } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
 
 export default function AttendeeFoodPage() {
   const { vendors } = useVenueStore();
@@ -99,5 +99,3 @@ function NavItem({ icon, label, active, href }: { icon: React.ReactNode, label: 
     </Link>
   );
 }
-
-import { cn } from '@/lib/utils';

@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { Navigation, ShieldCheck, Zap, ArrowRight, Shield } from 'lucide-react';
 
 export default function LandingPage() {

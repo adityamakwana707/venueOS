@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useVenueStore } from '@/lib/useVenueStore';
 import { ZoneHeatmap } from '@/components/ZoneHeatmap';
 import { Badge } from '@/components/ui/badge';
-import { Shield, ChevronLeft, MapPin, Users, Activity, TrendingUp } from 'lucide-react';
+import { Shield, ChevronLeft, Activity, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 

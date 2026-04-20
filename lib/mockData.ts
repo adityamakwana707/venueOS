@@ -1,4 +1,4 @@
-import { Zone, Alert, Staff, Vendor, CrowdLevel, Trend } from './types';
+import { Zone, Alert, Staff, Vendor, CrowdLevel } from './types';
 
 function computeLevel(occupancy: number, capacity: number): CrowdLevel {
   const ratio = occupancy / capacity;

@@ -4,12 +4,12 @@ import React, { useState } from 'react';
 import { useVenueStore } from '@/lib/useVenueStore';
 import { RouteSuggestionCard } from '@/components/RouteSuggestionCard';
 import { computeRouteSuggestion } from '@/lib/routeEngine';
-import { RouteSuggestion, Zone } from '@/lib/types';
+import { RouteSuggestion } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Navigation, MapPin, LayoutGrid, Utensils, Shield, ArrowRight } from 'lucide-react';
+import { Navigation, LayoutGrid, Utensils, Shield, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { cn } from '@/lib/utils';
 
 export default function AttendeeNavPage() {
   const { zones } = useVenueStore();
@@ -20,7 +20,7 @@ export default function AttendeeNavPage() {
 
   const handleCalculate = () => {
     if (!from || !to) return;
-    const suggestion = computeRouteSuggestion(from, to, zones, ['high', 'critical']);
+      const suggestion = computeRouteSuggestion(from, to, zones);
     setRoute(suggestion);
   };
 
@@ -51,14 +51,18 @@ export default function AttendeeNavPage() {
              <div className="p-6 bg-slate-900 border border-slate-800 rounded-3xl space-y-4">
                 <div className="space-y-2">
                    <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Current Location</label>
-                   <Select onValueChange={setFrom}>
-                      <SelectTrigger className="bg-slate-950 border-slate-800 h-14 rounded-2xl focus:ring-indigo-500 text-white">
-                         <SelectValue placeholder="Select starting zone..." />
-                      </SelectTrigger>
-                      <SelectContent className="bg-slate-900 border-slate-800 text-white">
-                         {zones.map(z => <SelectItem key={z.id} value={z.id}>{z.name}</SelectItem>)}
-                      </SelectContent>
-                   </Select>
+                   <select
+                     value={from}
+                     onChange={(e) => setFrom(e.target.value)}
+                     className="w-full bg-slate-950 border border-slate-800 h-14 rounded-2xl focus:ring-indigo-500 text-white px-4"
+                   >
+                      <option value="">Select starting zone...</option>
+                      {zones.map((z) => (
+                        <option key={z.id} value={z.id}>
+                          {z.name}
+                        </option>
+                      ))}
+                   </select>
                 </div>
 
                 <div className="flex justify-center -my-2 relative z-10">
@@ -69,14 +73,18 @@ export default function AttendeeNavPage() {
 
                 <div className="space-y-2">
                    <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Destination</label>
-                   <Select onValueChange={setTo}>
-                      <SelectTrigger className="bg-slate-950 border-slate-800 h-14 rounded-2xl focus:ring-indigo-500 text-white">
-                         <SelectValue placeholder="Where are you heading?" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-slate-900 border-slate-800 text-white">
-                         {zones.map(z => <SelectItem key={z.id} value={z.id}>{z.name}</SelectItem>)}
-                      </SelectContent>
-                   </Select>
+                   <select
+                     value={to}
+                     onChange={(e) => setTo(e.target.value)}
+                     className="w-full bg-slate-950 border border-slate-800 h-14 rounded-2xl focus:ring-indigo-500 text-white px-4"
+                   >
+                      <option value="">Where are you heading?</option>
+                      {zones.map((z) => (
+                        <option key={z.id} value={z.id}>
+                          {z.name}
+                        </option>
+                      ))}
+                   </select>
                 </div>
 
                 <button 
@@ -137,5 +145,3 @@ function NavItem({ icon, label, active, href }: { icon: React.ReactNode, label: 
     </Link>
   );
 }
-
-import { cn } from '@/lib/utils';

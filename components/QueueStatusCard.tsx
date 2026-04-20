@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Utensils, Clock, Users, ChevronRight } from 'lucide-react';
+import { Utensils, Users, ChevronRight } from 'lucide-react';
 import { Vendor } from '@/lib/types';
 import { cn } from '@/lib/utils';
 

@@ -6,7 +6,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { AlertCircle, Clock, CheckCircle2, UserPlus, MapPin } from 'lucide-react';
 import { Alert, AlertSeverity } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { formatDistanceToNow } from 'date-fns'; // Need to install date-fns
 
 interface AlertPanelProps {
   alerts: Alert[];
